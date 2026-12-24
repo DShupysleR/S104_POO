@@ -16,8 +16,20 @@ class PokerDice {
     }
 
     public function lastResult() {
-        return "The result of the dice is" . " " . $this->rollDice() . PHP_EOL;
+        echo "The result of the dice is" . " " . $this->rollDice() . PHP_EOL;
+    }
+
+    public function rollFiveDice() {
+        for ($i = 1; $i <= 5; $i++) {
+            $multiRoll[] = array_rand($this->sides);
+            return $this->sides[$multiRoll];
+        }
     }
 }
 
 $test1 = new PokerDice;
+$test1->rollDice();
+$test1->lastResult();
+$test2 = new PokerDice;
+$test2->rollDice();
+$test2->lastResult();
