@@ -8,28 +8,41 @@ A més, volem que la classe PokerDice tingui un mètode que ens permeti veure la
 */
 
 class PokerDice {
+
     private $sides = ["As", "K", "Q", "J", "7", "8"];
-    
+    private $lastRoll = null;
+    private static $totalRolls = 0;
+
     public function rollDice() {
-        $roll = array_rand($this->sides);
-        return $this->sides[$roll];
+        $index = array_rand($this->sides);
+        $this->lastRoll = $this->sides[$index];
+        self::$totalRolls++;
+        return $this->lastRoll;
     }
 
     public function lastResult() {
-        echo "The result of the dice is" . " " . $this->rollDice() . PHP_EOL;
+        if ($this->lastRoll === null) {
+            echo "This dice has not been rolled yet" . PHP_EOL;
+        } else {
+            echo "The result of the dice is " . $this->lastRoll . PHP_EOL;
+        }
     }
 
-    public function rollFiveDice() {
-        for ($i = 1; $i <= 5; $i++) {
-            $multiRoll[] = array_rand($this->sides);
-            return $this->sides[$multiRoll];
-        }
+    public static function getTotalRolls() {
+        return self::$totalRolls;
     }
 }
 
-$test1 = new PokerDice;
-$test1->rollDice();
-$test1->lastResult();
-$test2 = new PokerDice;
-$test2->rollDice();
-$test2->lastResult();
+// Creamos cinco dados
+$dice = [];
+for ($i = 0; $i < 5; $i++) {
+    $dice[] = new PokerDice();
+}
+
+// Los tiramos todos y mostramos cada resultado
+foreach ($dice as $die) {
+    $die->rollDice();
+    $die->lastResult();
+}
+
+echo "Total rolls: " . PokerDice::getTotalRolls() . PHP_EOL;
