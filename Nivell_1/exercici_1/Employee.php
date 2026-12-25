@@ -4,15 +4,15 @@ Crea una classe que representi un empleat, amb atributs referits al seu nom i so
 */
 
 class Employee {
-  public $name;
-  public $salary;
+  private $name;
+  private $salary;
 
-  public function set_details($name, $salary) {
+  public function setDetails($name, $salary) {
     $this->name = $name;
     $this->salary = $salary;
   }
 
-  public function get_details() {
+  public function getDetails() {
     echo "Name: " . "$this->name" . PHP_EOL;
     if ($this->salary > 6000) {
         echo "This employee has to pay taxes" . PHP_EOL;
@@ -23,8 +23,14 @@ class Employee {
 }
 
 $test1 = new Employee;
-$test1->set_details("David", 3000);
-$test1->get_details();
+$test1->setDetails("David", 3000);
+$test1->getDetails();
 $test2 = new Employee;
-$test2->set_details("Daniel", 6001);
-$test2->get_details();
+$test2->setDetails("Daniel", 6001);
+$test2->getDetails();
+
+$nameTest3 = readline("Introdueix el nom del nou empleat: ");
+$salaryTest3 = readline("Introdueix el sou del nou empleat: ");
+$test3 = new Employee;
+$test3->setDetails($nameTest3, $salaryTest3);
+$test3->getDetails();
