@@ -33,13 +33,11 @@ class PokerDice {
     }
 }
 
-// Creamos cinco dados
 $dice = [];
 for ($i = 0; $i < 5; $i++) {
     $dice[] = new PokerDice();
 }
 
-// Los tiramos todos y mostramos cada resultado
 foreach ($dice as $die) {
     $die->rollDice();
     $die->lastResult();
